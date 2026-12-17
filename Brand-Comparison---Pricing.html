@@ -146,19 +146,14 @@ function updatePrice() {
   updateQuoteLink(total);
 }
 
-// Puts the chosen options into the "email for a quote" link
+// Sends the chosen options to the quote request page
 function updateQuoteLink(total) {
   var lines = QUOTE_FIELDS.map(function (id) {
     var o = document.getElementById(id);
-    return "- " + o.options[o.selectedIndex].text;
+    return o.selectedIndex > 0 || o.options[0].hasAttribute("data-price") ? o.options[o.selectedIndex].text : "";
   });
-  var body = "Hi Greg,\n\nI'd like a quote for this keg washer configuration:\n" + lines.join("\n") +
-    "\nCalculator estimate: $" + total.toLocaleString("en-US") +
-    "\n\nBrewery / company name:\nLocation (city, state/province):\nKegs washed per week:\n" +
-    "Keg sizes (1/2 bbl, 1/4 bbl, 1/6 bbl, other):\nPower available (120 V, 240 V single-phase, 208 V or 480 V 3-phase):\n" +
-    "Compressed air on site (yes/no):\nCO2 on site (yes/no):\nWhen you need it:\n\nThanks,\n";
-  document.getElementById("quote-link").href = "mailto:greg@omniwasher.com?subject=" +
-    encodeURIComponent("Keg washer quote request") + "&body=" + encodeURIComponent(body);
+  document.getElementById("quote-link").href = "quote.html?cfg=" +
+    encodeURIComponent(lines.filter(Boolean).join("|")) + "&est=" + total;
 }
 </script>
 	  
@@ -219,7 +214,7 @@ function updateQuoteLink(total) {
             </fieldset>
           </form>
           <div class="ow-quote-row">
-            <a id="quote-link" class="ow-btn" href="mailto:greg@omniwasher.com?subject=Keg%20washer%20quote%20request&body=Hi%20Greg%2C%0A%0AI%27d%20like%20a%20quote%20for%20a%20keg%20washer.%0A%0ABrewery%20/%20company%20name%3A%0ALocation%20%28city%2C%20state/province%29%3A%0AKegs%20washed%20per%20week%3A%0AKeg%20sizes%20%281/2%20bbl%2C%201/4%20bbl%2C%201/6%20bbl%2C%20other%29%3A%0AHow%20you%20clean%20kegs%20now%3A%0APower%20available%20%28120%20V%2C%20240%20V%20single-phase%2C%20208%20V%20or%20480%20V%203-phase%29%3A%0ACompressed%20air%20on%20site%20%28yes/no%29%3A%0ACO2%20on%20site%20%28yes/no%29%3A%0AWhen%20you%20need%20it%3A%0A%0AThanks%2C%0A" data-lead="quote">Email Greg this configuration for a quote</a>
+            <a id="quote-link" class="ow-btn" href="quote.html">Get a quote for this configuration</a>
             <p>Prices are estimates. Final price depends on your power, keg sizes and options.</p>
           </div>
         </div>

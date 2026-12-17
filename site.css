@@ -39,3 +39,176 @@
 .ow-chart-table th, .ow-chart-table td { border: 1px solid #ccc; padding: 6px 8px; text-align: center; }
 .ow-chart-table th { background: #f15a24; color: #fff; }
 .ow-chart-table tbody th { background: #333; }
+
+/* Quote request form (quote.html, thanks.html) */
+.ow-form-section { padding: 30px 0 50px; }
+.ow-form-sheet { max-width: 640px; min-height: 0 !important; padding: 0 20px; }
+.ow-form-sheet h1 { margin: 10px 0 10px; }
+.ow-form-intro { font-size: 1.1rem; margin: 0 0 20px; }
+.ow-config { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 14px 18px; margin: 0 0 20px; }
+.ow-config h2 { font-size: 1.15rem; font-weight: 700; margin: 0 0 6px; }
+.ow-config ul { margin: 0 0 6px; padding-left: 20px; }
+.ow-config p { margin: 0; font-weight: 700; }
+.ow-form label { display: block; font-weight: 700; margin: 14px 0 4px; }
+.ow-form .ow-opt { font-weight: 400; color: #777; }
+.ow-form input, .ow-form textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; font: inherit; font-size: 1rem;
+  border: 1px solid #bbb; border-radius: 6px; background: #fff;
+}
+.ow-form input:focus, .ow-form textarea:focus { outline: 2px solid #db545a; border-color: #db545a; }
+.ow-form .ow-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.u-body .ow-form button.ow-btn {
+  margin: 20px 0 0; cursor: pointer; display: inline-block; padding: 12px 26px; border-radius: 6px;
+  font-weight: 700; font-size: 1.1rem; background: #db545a; color: #fff; border: 2px solid #db545a;
+}
+.u-body .ow-form button.ow-btn:hover { background: #b83c42; border-color: #b83c42; }
+.ow-alt { margin: 18px 0 0; font-size: 0.95rem; }
+
+/* === Footer (shared by all pages) === */
+
+.site-footer {
+  background-color: #2c3e50; /* Dark blue-grey background */
+  color: #ecf0f1; /* Light grey text */
+  padding: 50px 0 20px; /* Top padding, 0 sides, bottom padding */
+  font-family: 'Open Sans', sans-serif; /* Match existing font if available, fallback */
+  line-height: 1.6;
+}
+
+.site-footer-container {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on smaller screens */
+  justify-content: space-between;
+  max-width: 1140px; /* Consistent max-width */
+  margin: 0 auto; /* Center the container */
+  padding: 0 20px; /* Padding on the sides */
+}
+
+.footer-section {
+  flex: 1; /* Allow sections to grow */
+  min-width: 280px; /* Minimum width before wrapping */
+  margin-bottom: 30px; /* Spacing below each section */
+  padding: 0 15px; /* Padding within sections */
+}
+
+.footer-heading {
+  font-size: 1.3em;
+  color: #ffffff; /* White heading */
+  margin-bottom: 20px;
+  font-weight: 600;
+  border-bottom: 1px solid #34495e; /* Subtle border */
+  padding-bottom: 10px;
+}
+
+/* Social Icons Section */
+.footer-social .social-icons {
+  display: flex;
+  gap: 15px; /* Spacing between icons */
+}
+
+.footer-social .social-icons a {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.footer-social .social-icons a:hover {
+  transform: translateY(-3px); /* Slight lift on hover */
+}
+
+.footer-social .social-icons .u-icon {
+  width: 36px; /* Consistent icon size */
+  height: 36px;
+}
+
+/* Contact Info Section */
+.footer-contact .contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Spacing between contact items */
+}
+
+.footer-contact .contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Spacing between icon and text */
+  color: #bdc3c7; /* Slightly muted text color */
+  text-decoration: none; /* Remove underline from links */
+  transition: color 0.2s ease;
+}
+
+.footer-contact .contact-item:hover {
+  color: #ffffff; /* Brighten text on hover */
+}
+
+.footer-contact .contact-item .u-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0; /* Prevent icon shrinking */
+}
+
+.footer-contact .contact-item .u-icon img {
+  vertical-align: middle;
+}
+
+/* Footer Bottom Section */
+.footer-bottom {
+  flex-basis: 100%; /* Take full width */
+  text-align: center;
+  margin-top: 30px; /* Space above the copyright */
+  padding-top: 20px; /* Space within the bottom section */
+  border-top: 1px solid #34495e; /* Separator line */
+  font-size: 0.9em;
+  color: #bdc3c7; /* Muted text color */
+}
+
+/* === Responsive Adjustments === */
+
+@media (max-width: 767px) {
+  .site-footer-container {
+    flex-direction: column;
+    align-items: center; /* Center sections */
+    text-align: center; /* Center text within sections */
+  }
+
+  .footer-section {
+    padding: 0; /* Remove side padding on mobile */
+    min-width: auto;
+  }
+  
+  .footer-social .social-icons {
+     justify-content: center; /* Center social icons */
+  }
+
+  .footer-contact .contact-details {
+    align-items: center; /* Center contact items */
+  }
+
+  .footer-contact .contact-item {
+    justify-content: center;
+  }
+  
+  .footer-heading {
+     border-bottom: none; /* Remove border on mobile */
+     padding-bottom: 5px;
+     margin-bottom: 15px;
+  }
+}
+
+/* Footer: tighter, centered layout (overrides the per-page footer styles) */
+.u-body .site-footer { padding: 28px 0 14px; }
+.u-body .site-footer-container { justify-content: center; gap: 20px 60px; max-width: 900px; }
+.u-body .footer-section { flex: 0 1 auto; min-width: 220px; margin-bottom: 10px; }
+.u-body .footer-heading { font-size: 1.1em; margin: 0 0 10px; padding-bottom: 6px; }
+.u-body .footer-contact .contact-details { gap: 6px; }
+.u-body .footer-contact .contact-item { margin: 0; line-height: 1.5; }
+.u-body .footer-bottom { margin-top: 10px; padding-top: 12px; }
+.u-body .footer-bottom p { margin: 0; }
+@media (max-width: 767px) {
+  .u-body .site-footer-container { gap: 10px; }
+  .u-body .footer-section { min-width: 0; margin-bottom: 6px; }
+  .u-body .footer-heading { margin-bottom: 8px; }
+}
+
+/* Header: keep the site name from running off the left edge on phones */
+@media (max-width: 575px) {
+  .u-body .u-header .u-text-1 { margin-left: 0; }
+}
