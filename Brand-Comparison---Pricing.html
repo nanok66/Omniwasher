@@ -13,7 +13,7 @@
 	
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="utf-8">
-    <meta name="description" content="Price your keg washer instantly and compare Omniwasher with Premier, GW Kent, Alpha, Keggernaut and others. Commercial Sanke keg washers from $8,000.">
+    <meta name="description" content="Price your keg washer instantly and compare Omniwasher with Premier, GW Kent, Alpha, Keggernaut and others. Commercial Sanke keg washers from $8,150.">
     <title>Keg Washer Price Calculator &amp; Brand Comparison | Omniwasher</title>
     <link rel="canonical" href="https://www.omniwasher.com/Brand-Comparison---Pricing.html">
     <link rel="stylesheet" href="nicepage.css" media="screen">
@@ -42,7 +42,7 @@
 }</script>
     <meta name="theme-color" content="#478ac9">
     <meta property="og:title" content="Keg Washer Price Calculator &amp; Brand Comparison | Omniwasher">
-    <meta property="og:description" content="Price your keg washer instantly and compare Omniwasher with Premier, GW Kent, Alpha, Keggernaut and others. Commercial Sanke keg washers from $8,000.">
+    <meta property="og:description" content="Price your keg washer instantly and compare Omniwasher with Premier, GW Kent, Alpha, Keggernaut and others. Commercial Sanke keg washers from $8,150.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.omniwasher.com/Brand-Comparison---Pricing.html">
     <meta property="og:image" content="https://www.omniwasher.com/images/comparisongraph.png">
@@ -124,7 +124,7 @@
           <br>Option 3: Pressure switch - The pressure switch is used at the final step of the keg washing cycle.&nbsp; It signals when the CO2 pressure has reached a particular setpoint.&nbsp; Typically this setpoint is around 12psi.&nbsp; When no pressure switch is used, the machine will instead pressurize the keg(s) with CO2 for a set amount of time.&nbsp; Without the switch, the pressure of the keg(s) will not be as accurate.&nbsp; For example as the CO2 supply gets low there will be less CO2 flow into the kegs and less keg pressure.&nbsp; Also without a switch there will be no indication to the user when the CO2 becomes low.&nbsp;<br>
           <br>Option 4: Liquid Sensor - The liquid sensor is an infrared sensor that detects when all liquid has been purged from the keg(s).&nbsp; This allows the machine to run faster. &nbsp; Instead of waiting for a set amount of time to move to the next step, the sensor will tell the machine to proceed at the earliest moment the step is finished.&nbsp; Sometimes water/air/CO2 pressure will vary because they are being used somewhere else in the building.&nbsp; The liquid sensor will compensate for any fluctuations in water/air/CO2 pressure.&nbsp;&nbsp;<br>
           <br>Option 5: Control Panel - The control panel houses the electrical components, buttons, and touchscreen for the washer.&nbsp; It would typically be made of plastic but those who want the most rugged materials should opt for the 100% stainless build.<br>
-          <br>Option 6: Heating Element Dry Fire Protection - Many keg washers have simple heating systems.&nbsp; Like many brew kettles, they can be dry fired if the user forgets to fill the tank with water.&nbsp; If this is a concern dry fire protection will add an extra liquid sensor to help prevent this from happening.&nbsp;&nbsp;
+          <br>Heating Element Dry Fire Protection (standard on every washer) - Many keg washers have simple heating systems.&nbsp; Like many brew kettles, they can be dry fired if the user forgets to fill the tank with water.&nbsp; Every Omniwasher includes an extra liquid sensor that prevents this, at no extra cost.&nbsp;&nbsp;
         </p>
       </div>
     </section>
@@ -138,10 +138,10 @@ function getPrice(type) {
   return parseInt(price);
 }
 
-var QUOTE_FIELDS = ["station", "tank size", "sani", "pressure switch", "liquid sensor", "control panel", "dry fire"];
+var QUOTE_FIELDS = ["station", "tank size", "sani", "pressure switch", "liquid sensor", "control panel"];
 
 function updatePrice() {
-  var total = getPrice("station") + getPrice("sani") + getPrice("tank size")+ getPrice("pressure switch") + getPrice("liquid sensor") + getPrice("control panel") + getPrice("dry fire");
+  var total = getPrice("station") + getPrice("sani") + getPrice("tank size")+ getPrice("pressure switch") + getPrice("liquid sensor") + getPrice("control panel");
   document.getElementById("price").innerHTML = "Total: $" + total.toLocaleString("en-US");
   updateQuoteLink(total);
 }
@@ -165,9 +165,9 @@ function updateQuoteLink(total) {
             <fieldset>
               <select name="Stations" id="station" style="font-size:70%;" onchange="updatePrice()">
                 <option value="Choose Number of Stations">Choose Number of Stations</option>
-                <option value="Single Station" data-price="8000">Single Station</option>
-                <option value="Double Station" data-price="10000">Double Station</option>
-                <option value="Triple Station" data-price="12000">Triple Station</option>
+                <option value="Single Station" data-price="8150">Single Station</option>
+                <option value="Double Station" data-price="10150">Double Station</option>
+                <option value="Triple Station" data-price="12150">Triple Station</option>
               </select>
             </fieldset>
             <fieldset>
@@ -201,12 +201,6 @@ function updateQuoteLink(total) {
               <select name="Control Panel" id="control panel" style="font-size:70%;" onchange="updatePrice()">
                 <option value="Plastic Control Panel" data-price="0">Plastic Control Panel</option>
                 <option value="Stainless Control Panel" data-price="400">Stainless Control Panel</option>
-              </select>
-            </fieldset>
-            <fieldset>
-              <select name="Dry Fire Protection" id="dry fire" style="font-size:70%;" onchange="updatePrice()">
-                <option value="No Dry Fire Protection" data-price="0">No Dry Fire Protection</option>
-                <option value="Dry Fire Protection" data-price="150">Dry Fire Protection</option>
               </select>
             </fieldset>
             <fieldset>
