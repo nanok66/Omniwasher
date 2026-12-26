@@ -31,6 +31,20 @@
 .ow-quote-row a.ow-btn { font-size: 1.1rem; }
 .ow-quote-row p { font-size: 1rem; margin: 10px 0 0; }
 
+/* Models page: quote buttons on a light background, ordering section */
+.u-body a.ow-btn.ow-btn-dark { background: transparent; border-color: #333; color: #333; }
+.u-body a.ow-btn.ow-btn-dark:hover, .u-body a.ow-btn.ow-btn-dark:focus { background: #333; border-color: #333; color: #fff; }
+.ow-ordering { max-width: 760px; margin: 0 auto; padding: 20px 20px 30px; }
+.ow-ordering h2 { font-size: 2.25rem; line-height: 1.2; margin: 0 0 16px; }
+.ow-ordering ul { margin: 0 0 24px; padding-left: 22px; font-size: 1.1rem; line-height: 1.6; }
+.ow-ordering li { margin-bottom: 8px; }
+@media (max-width: 575px) { .ow-ordering h2 { font-size: 1.5rem; } }
+/* Phones: remove the empty space under the last two photos on the Models page */
+@media (max-width: 575px) {
+  .u-body .u-section-6 .u-layout-cell-1, .u-body .u-section-7 .u-layout-cell-1,
+  .u-body .u-section-6 .u-sheet-1, .u-body .u-section-7 .u-sheet-1 { min-height: 0; }
+}
+
 /* Brand comparison chart as a readable table */
 .ow-chart-table { max-width: 1140px; margin: 20px auto 30px; padding: 0 10px; }
 .ow-chart-table summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; padding: 8px 0; }
